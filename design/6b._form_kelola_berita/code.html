@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Kelola Berita — Admin Portal Poliban</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00183E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B2C5F',
+        'on-primary-container': '#EDF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFC641',
+        'on-secondary-container': '#261A00',
+        'accent': '#D4A017',
+        'on-accent': '#1A1200',
+        'tertiary': '#2F0F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#501F00',
+        'on-tertiary-container': '#FFDBCA',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F2D8',
+        'on-success-container': '#0A3D17',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDEA8',
+        'on-warning-container': '#332000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF9FE',
+        'on-background': '#1A1B1F',
+        'surface': '#FAF9FE',
+        'surface-dim': '#DAD9DE',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F8',
+        'surface-container': '#EEEDF2',
+        'surface-container-high': '#E9E7EC',
+        'surface-container-highest': '#E3E2E7',
+        'on-surface': '#1A1B1F',
+        'surface-variant': '#E0E2ED',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D1',
+        'inverse-surface': '#2F3034',
+        'inverse-on-surface': '#F1F0F5',
+        'inverse-primary': '#AEC6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Admin Sidebar (Identical Shell) -->
+  <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between border-r border-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <div class="h-20 px-gutter-lg flex items-center gap-gutter-sm border-b border-primary-container">
+        <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center border border-secondary-container shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-secondary-container" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary leading-tight">Admin Poliban</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-primary-container">Panel Pengelola</span>
+        </div>
+      </div>
+
+      <nav aria-label="Menu Admin" class="p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-secondary-container text-on-secondary-container font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span>Kelola Berita</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>Pengumuman</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+          <span>Agenda Kampus</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+          <span>Profil &amp; Prodi</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+          <span>Fasilitas</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-primary-container flex flex-col gap-gutter-xs">
+      <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded text-on-primary-container hover:text-secondary-container font-body text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        <span>Lihat Portal Publik</span>
+      </a>
+      <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded text-on-primary-container hover:text-error-container font-body text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" class="inline-flex items-center gap-gutter-xs text-primary hover:underline font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Kembali</span>
+        </a>
+        <div class="h-6 w-px bg-outline-variant"></div>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Tulis / Sunting Berita</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="px-gutter-lg py-2 rounded border border-outline-variant bg-surface-container-lowest text-primary hover:bg-surface-container-low font-body text-label-lg">
+          <span data-design-text-token="label-lg">Simpan Draf</span>
+        </button>
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-gutter-lg py-2 rounded bg-primary text-on-primary hover:bg-primary-container font-body text-label-lg">
+          <span data-design-text-token="label-lg">Terbitkan Berita</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-xl">
+      <form class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start" onsubmit="event.preventDefault()">
+        <!-- Left Main Editor -->
+        <div class="lg:col-span-8 rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Judul Berita</span>
+            <input type="text" value="Panduan Teknis Pendaftaran Jalur SNBP Politeknik Negeri Banjarmasin 2027" placeholder="Masukkan judul berita resmi" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Disarankan 60–110 karakter agar tampil utuh pada kartu berita beranda.</span>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Ringkasan Singkat</span>
+            <textarea rows="2" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">Informasi lengkap mengenai jadwal, syarat berkas, serta daftar program studi yang dibuka pada jalur SNBP tahun akademik 2027/2028.</textarea>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Isi Berita</span>
+            <div class="rounded border border-outline-variant overflow-hidden">
+              <div class="bg-surface-container-low border-b border-outline-variant px-gutter-md py-2 flex items-center gap-gutter-sm text-on-surface-variant">
+                <button type="button" aria-label="Tebal" class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-title-md">format_bold</span></button>
+                <button type="button" aria-label="Miring" class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-title-md">format_italic</span></button>
+                <button type="button" aria-label="Daftar" class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-title-md">format_list_bulleted</span></button>
+                <button type="button" aria-label="Tautan" class="p-1 rounded hover:bg-surface-container"><span class="material-symbols-outlined text-title-md">link</span></button>
+              </div>
+              <textarea rows="9" class="w-full border-0 bg-surface-container-lowest px-gutter-md py-gutter-md text-body-md text-on-surface focus:ring-0">BANJARMASIN — Politeknik Negeri Banjarmasin secara resmi membuka akses informasi pendaftaran Seleksi Nasional Berdasarkan Prestasi (SNBP) Tahun 2027 bagi siswa SMA/SMK/MA sederajat di seluruh Indonesia.
+
+Calon mahasiswa dapat memilih hingga dua program studi dari lima jurusan unggulan yang tersedia, meliputi Teknik Sipil dan Kebumian, Teknik Mesin, Teknik Elektro, Akuntansi, serta Administrasi Bisnis.</textarea>
+            </div>
+          </label>
+        </div>
+
+        <!-- Right Metadata Sidebar -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary border-b border-outline-variant pb-gutter-sm">Pengaturan Publikasi</h2>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Kategori</span>
+              <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option selected>Akademik</option>
+                <option>Prestasi</option>
+                <option>Kerja Sama</option>
+                <option>Kemahasiswaan</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Status Publikasi</span>
+              <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <option selected>Draf</option>
+                <option>Dipublikasikan</option>
+                <option>Terjadwal</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Tanggal Publikasi</span>
+              <input type="date" value="2026-12-13" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <div class="rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary border-b border-outline-variant pb-gutter-sm">Gambar Sampul</h2>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBu07KD6KxLDSZ28JYgmCEhauZD6afu4Diq52MD8HzA3LK4T7kGa7qV3YVLeHaSCHaJvGKPADCPlGwqfcpIC9zdzm3d2cSVlSwlPB6IjjvSK9sCnFTprGE6qggXMvBdbeE6tDZMwB85YP4RcZ1mnzIDuNwNcySNI2Zfj8clOd7B4aebq3e4fILrHdIXhlPL-2ukL4nR1zXK1VUoNSQLxXBumAUjo9SWhAfFLfaCuccY8G4YZg" alt="Pratinjau sampul berita" class="w-full h-36 object-cover rounded border border-outline-variant">
+            <button type="button" class="w-full px-gutter-md py-2 rounded border border-outline-variant bg-surface-container-low text-primary hover:bg-surface-container font-body text-label-md">
+              Ganti Gambar Sampul
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+
+
+</body></html>

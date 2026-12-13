@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Portal Politeknik Negeri Banjarmasin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#00183E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0B2C5F',
+        'on-primary-container': '#EDF0FF',
+        'secondary': '#795900',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFC641',
+        'on-secondary-container': '#261A00',
+        'accent': '#D4A017',
+        'on-accent': '#1A1200',
+        'tertiary': '#2F0F00',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#501F00',
+        'on-tertiary-container': '#FFDBCA',
+        'success': '#146C2E',
+        'on-success': '#FFFFFF',
+        'success-container': '#D3F2D8',
+        'on-success-container': '#0A3D17',
+        'warning': '#8C5A00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDEA8',
+        'on-warning-container': '#332000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF9FE',
+        'on-background': '#1A1B1F',
+        'surface': '#FAF9FE',
+        'surface-dim': '#DAD9DE',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F8',
+        'surface-container': '#EEEDF2',
+        'surface-container-high': '#E9E7EC',
+        'surface-container-highest': '#E3E2E7',
+        'on-surface': '#1A1B1F',
+        'surface-variant': '#E0E2ED',
+        'on-surface-variant': '#44474F',
+        'outline': '#747780',
+        'outline-variant': '#C4C6D1',
+        'inverse-surface': '#2F3034',
+        'inverse-on-surface': '#F1F0F5',
+        'inverse-primary': '#AEC6FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Persistent Admin Sidebar -->
+  <aside class="w-64 shrink-0 bg-primary text-on-primary min-h-[1024px] flex flex-col justify-between border-r border-primary-container" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <!-- Brand -->
+      <div class="h-20 px-gutter-lg flex items-center gap-gutter-sm border-b border-primary-container">
+        <div class="w-10 h-10 rounded bg-primary-container flex items-center justify-center border border-secondary-container shrink-0">
+          <span class="material-symbols-outlined text-title-lg text-secondary-container" aria-hidden="true">school</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary leading-tight">Admin Poliban</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-primary-container">Panel Pengelola</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav aria-label="Menu Admin" class="p-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-secondary-container text-on-secondary-container font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+          <span>Kelola Berita</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span>
+          <span>Pengumuman</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+          <span>Agenda Kampus</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+          <span>Profil &amp; Prodi</span>
+        </a>
+        <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded text-on-primary-container hover:bg-primary-container hover:text-on-primary font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">domain</span>
+          <span>Fasilitas</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="p-gutter-md border-t border-primary-container flex flex-col gap-gutter-xs">
+      <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded text-on-primary-container hover:text-secondary-container font-body text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+        <span>Lihat Portal Publik</span>
+      </a>
+      <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded text-on-primary-container hover:text-error-container font-body text-label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        <span>Keluar</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Bar -->
+    <header class="h-20 bg-surface-container-lowest border-b border-outline-variant px-gutter-xl flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary">Dashboard Ringkasan</h1>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pembaruan konten portal Politeknik Negeri Banjarmasin</span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-container font-body text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Tambah Berita</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-outline-variant">
+          <div class="w-9 h-9 rounded-full bg-primary text-secondary-container flex items-center justify-center font-headline text-label-lg">HP</div>
+          <div class="flex flex-col">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Admin Humas</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">humas@poliban.ac.id</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- KPI Cards -->
+      <section aria-label="Metrik Utama" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        <article class="p-gutter-lg rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Total Berita</span>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">newspaper</span>
+          </div>
+          <span data-design-text-token="display-md" class="font-headline text-display-md text-primary tabular-nums">148</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">+12 artikel bulan ini</span>
+        </article>
+
+        <article class="p-gutter-lg rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Pengumuman Aktif</span>
+            <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">campaign</span>
+          </div>
+          <span data-design-text-token="display-md" class="font-headline text-display-md text-primary tabular-nums">14</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 prioritas utama</span>
+        </article>
+
+        <article class="p-gutter-lg rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Agenda Mendatang</span>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">event</span>
+          </div>
+          <span data-design-text-token="display-md" class="font-headline text-display-md text-primary tabular-nums">6</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Terdekat: 16 Des 2026</span>
+        </article>
+
+        <article class="p-gutter-lg rounded-md bg-surface-container-lowest border border-outline-variant flex flex-col gap-gutter-sm shadow-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Kunjungan Portal</span>
+            <span class="material-symbols-outlined text-title-lg text-secondary" aria-hidden="true">visibility</span>
+          </div>
+          <span data-design-text-token="display-md" class="font-headline text-display-md text-primary tabular-nums">42.810</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-success">30 hari terakhir</span>
+        </article>
+      </section>
+
+      <!-- Recent Posts & Quick Actions -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <section class="lg:col-span-8 rounded-md bg-surface-container-lowest border border-outline-variant overflow-hidden shadow-sm">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">Publikasi Berita Terakhir</h2>
+            <a href="#" class="font-body text-label-lg text-primary hover:underline">Kelola Semua</a>
+          </div>
+          <div class="divide-y divide-outline-variant">
+            <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Kemdiktisaintek Apresiasi Kinerja Poliban Melalui 5 Penghargaan 2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Prestasi • 09 Des 2026 • Humas Poliban</span>
+              </div>
+              <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md shrink-0">Dipublikasikan</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Perkuat Sinergi Industri, Poliban Jalin MoU Program RPL</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Kerja Sama • 04 Des 2026 • Humas Poliban</span>
+              </div>
+              <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-md shrink-0">Dipublikasikan</span>
+            </div>
+            <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Panduan Teknis Pendaftaran Jalur SNBP Poliban 2027</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Akademik • 12 Des 2026 • Tim PMB</span>
+              </div>
+              <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-md shrink-0">Draf</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-4 rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">Status Sistem Portal</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded bg-surface-container-low flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Portal Publik Poliban</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-success">Aktif</span>
+            </div>
+            <div class="p-gutter-md rounded bg-surface-container-low flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Integrasi SIAKAD</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-success">Terhubung</span>
+            </div>
+            <div class="p-gutter-md rounded bg-surface-container-low flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Cadangan Basis Data</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant tabular-nums">Hari ini, 03.00</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>
