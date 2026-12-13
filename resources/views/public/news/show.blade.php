@@ -1,8 +1,5 @@
-<x-layouts.public :title="$post['title']" :description="$post['excerpt']">
-    @php
-        $isAnnouncement = $post['type'] === 'announcement';
-        $date = \Carbon\Carbon::parse($post['date']);
-    @endphp
+<x-layouts.public :title="$post->title" :description="$post->excerpt">
+    @php $isAnnouncement = $post->type === 'announcement'; @endphp
 
     <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <nav aria-label="Breadcrumb" class="mb-6 text-sm text-on-surface-variant">
@@ -14,20 +11,23 @@
         </nav>
 
         <span class="inline-block rounded-full {{ $isAnnouncement ? 'bg-warning-container text-warning' : 'bg-secondary-container text-on-secondary-container' }} px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
-            {{ $post['category'] }}
+            {{ $post->category }}
         </span>
-        <h1 class="mt-4 font-display text-3xl font-extrabold leading-tight text-primary sm:text-4xl">{{ $post['title'] }}</h1>
+        <h1 class="mt-4 font-display text-3xl font-extrabold leading-tight text-primary sm:text-4xl">{{ $post->title }}</h1>
         <p class="mt-3 text-sm text-on-surface-variant">
-            <span class="font-mono tabular-nums">{{ $date->translatedFormat('d F Y') }}</span>
-            <span class="mx-1.5" aria-hidden="true">·</span>{{ $post['author'] ?? 'Humas Poliban' }}
+            @if ($post->published_at)<span class="font-mono tabular-nums">{{ $post->published_at->translatedFormat('d F Y') }}</span><span class="mx-1.5" aria-hidden="true">·</span>@endif{{ $post->user?->name ?? 'Humas Poliban' }}
         </p>
 
-        <div class="mt-8 flex h-64 items-end rounded-xl bg-gradient-to-br {{ $post['gradient'] ?? 'from-primary to-primary-container' }} p-6 sm:h-80" role="img" aria-label="Sampul {{ $post['category'] }}">
-            <span class="rounded-full bg-white/90 px-4 py-1.5 font-display text-sm font-bold text-primary">{{ $post['category'] }}</span>
-        </div>
+        @if ($post->image)
+            <img src="{{ \Illuminate\Support\Facades\Storage::disk(config('filesystems.default'))->url($post->image) }}" alt="{{ $post->title }}" class="mt-8 h-64 w-full rounded-xl object-cover sm:h-80">
+        @else
+            <div class="mt-8 flex h-64 items-end rounded-xl bg-gradient-to-br from-primary to-primary-container p-6 sm:h-80" role="img" aria-label="Sampul {{ $post->category }}">
+                <span class="rounded-full bg-white/90 px-4 py-1.5 font-display text-sm font-bold text-primary">{{ $post->category }}</span>
+            </div>
+        @endif
 
         <div class="mt-8 space-y-5 text-base leading-8 text-on-surface">
-            @foreach ($post['body'] as $paragraph)
+            @foreach ($paragraphs as $paragraph)
                 <p>{{ $paragraph }}</p>
             @endforeach
         </div>

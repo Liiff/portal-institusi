@@ -41,13 +41,15 @@
 
         <article class="mt-10 max-w-4xl">
             <x-section-heading title="Sambutan Pimpinan" />
-            <blockquote class="-mt-4">
-                <p class="font-display text-xl font-bold leading-9 text-primary">“{{ $welcome['quote'] }}”</p>
-                <footer class="mt-4">
-                    <p class="font-semibold">{{ $welcome['name'] }}</p>
-                    <p class="text-sm text-on-surface-variant">{{ $welcome['role'] }}</p>
-                </footer>
-            </blockquote>
+            @if ($welcome)
+                <blockquote class="-mt-4">
+                    <p class="font-display text-xl font-bold leading-9 text-primary">“{{ $welcome->content }}”</p>
+                    <footer class="mt-4">
+                        <p class="font-semibold">Direktur Politeknik Negeri Banjarmasin</p>
+                        <p class="text-sm text-on-surface-variant">Pimpinan Institusi</p>
+                    </footer>
+                </blockquote>
+            @endif
         </article>
     </section>
 </x-layouts.public>

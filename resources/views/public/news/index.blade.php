@@ -30,7 +30,7 @@
 
         @if ($query !== '' || $activeType !== '')
             <p class="mb-6 text-sm text-on-surface-variant">
-                Menampilkan <span class="font-mono font-semibold tabular-nums text-primary">{{ $posts->count() }}</span> hasil
+                Menampilkan <span class="font-mono font-semibold tabular-nums text-primary">{{ $posts->total() }}</span> hasil
                 @if ($query !== '') untuk “<span class="font-semibold text-on-surface">{{ $query }}</span>” @endif
                 @if ($activeType !== '') pada kategori <span class="font-semibold capitalize text-on-surface">{{ $activeType }}</span> @endif.
             </p>
@@ -45,5 +45,7 @@
                 </p>
             @endforelse
         </div>
+
+        <div class="mt-8">{{ $posts->links() }}</div>
     </section>
 </x-layouts.public>

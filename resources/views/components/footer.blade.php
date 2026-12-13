@@ -1,12 +1,15 @@
 @php
-    $systemLinks = [
-        'Sistem Informasi Akademik (SIAKAD)',
-        'Portal PMB Mahasiswa Baru',
-        'E-Learning Poliban',
-        'SIPMA — Penelitian & Pengabdian',
-        'E-Jurnal Ilmiah Poliban',
-        'Repository Tugas Akhir',
-    ];
+    $systemLinks = \App\Models\SiteLink::active()->get();
+    if ($systemLinks->isEmpty()) {
+        $systemLinks = collect([
+            (object) ['label' => 'Sistem Informasi Akademik (SIAKAD)', 'url' => '#'],
+            (object) ['label' => 'Portal PMB Mahasiswa Baru', 'url' => '#'],
+            (object) ['label' => 'E-Learning Poliban', 'url' => '#'],
+            (object) ['label' => 'SIPMA — Penelitian & Pengabdian', 'url' => '#'],
+            (object) ['label' => 'E-Jurnal Ilmiah Poliban', 'url' => '#'],
+            (object) ['label' => 'Repository Tugas Akhir', 'url' => '#'],
+        ]);
+    }
 @endphp
 
 <footer class="bg-primary text-on-primary">
@@ -31,7 +34,11 @@
                 <li><a class="text-on-primary-container transition hover:text-secondary-container" href="{{ route('home') }}">Beranda Portal</a></li>
                 <li><a class="text-on-primary-container transition hover:text-secondary-container" href="{{ route('profile') }}">Profil &amp; Visi Misi</a></li>
                 <li><a class="text-on-primary-container transition hover:text-secondary-container" href="{{ route('news.index') }}">Berita &amp; Pengumuman</a></li>
-                <li><a class="text-on-primary-container transition hover:text-secondary-container" href="#">Login Administrator</a></li>
+                @auth
+                    <li><a class="text-on-primary-container transition hover:text-secondary-container" href="{{ route('admin.dashboard') }}">Dashboard Admin</a></li>
+                @else
+                    <li><a class="text-on-primary-container transition hover:text-secondary-container" href="{{ route('login') }}">Login Administrator</a></li>
+                @endauth
             </ul>
         </nav>
 
@@ -39,7 +46,7 @@
             <h2 class="font-display text-base font-bold">Sistem Informasi</h2>
             <ul class="mt-4 space-y-2 text-sm">
                 @foreach ($systemLinks as $link)
-                    <li><a class="text-on-primary-container transition hover:text-secondary-container" href="#">{{ $link }}</a></li>
+                    <li><a class="text-on-primary-container transition hover:text-secondary-container" href="{{ $link->url }}">{{ $link->label }}</a></li>
                 @endforeach
             </ul>
         </nav>

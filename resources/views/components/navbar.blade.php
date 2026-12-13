@@ -16,7 +16,11 @@
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-x-5 gap-y-1 px-4 py-2 sm:px-6 lg:px-8">
             <a href="#" class="font-semibold tracking-wide text-secondary-container transition hover:text-white">SIAKAD</a>
             <a href="#" class="font-semibold tracking-wide text-secondary-container transition hover:text-white">PMB 2026</a>
-            <a href="#" class="font-semibold tracking-wide text-secondary-container transition hover:text-white">Portal Admin</a>
+            @auth
+                <a href="{{ route('admin.dashboard') }}" class="font-semibold tracking-wide text-secondary-container transition hover:text-white">Portal Admin</a>
+            @else
+                <a href="{{ route('login') }}" class="font-semibold tracking-wide text-secondary-container transition hover:text-white">Portal Admin</a>
+            @endauth
         </div>
     </div>
 
