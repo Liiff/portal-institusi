@@ -93,7 +93,7 @@ class ModuleCrudTest extends TestCase
         $this->actingAs($admin)->post(route('admin.testimonials.store'), [
             'quote' => 'Kutipan uji.', 'name' => 'Penguji', 'role' => 'Alumni', 'is_active' => '1',
         ])->assertRedirect(route('admin.testimonials.index'));
-        $this->assertDatabaseHas('testimonials', ['name' => 'Penguji', 'is_active' => 1]);
+        $this->assertDatabaseHas('testimonials', ['name' => 'Penguji', 'is_active' => true]);
 
         // Tautan
         $this->actingAs($admin)->post(route('admin.site-links.store'), [

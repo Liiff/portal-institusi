@@ -97,6 +97,20 @@ class AuthenticationTest extends TestCase
         $this->get('/register')->assertNotFound();
     }
 
+    public function test_email_is_stored_lowercase_and_login_is_case_insensitive(): void
+    {
+        $user = User::factory()->create(['email' => 'Admin.Uji@Example.TEST']);
+
+        $this->assertSame('admin.uji@example.test', $user->fresh()->email);
+
+        $this->post(route('login.store'), [
+            'email' => 'ADMIN.UJI@EXAMPLE.TEST',
+            'password' => 'password',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($user);
+    }
+
     public function test_authenticated_user_is_redirected_from_login_page(): void
     {
         $user = User::factory()->create();

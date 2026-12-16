@@ -16,6 +16,15 @@ class LoginRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->has('email') && is_string($this->input('email'))) {
+            $this->merge([
+                'email' => Str::lower($this->input('email')),
+            ]);
+        }
+    }
+
     public function rules(): array
     {
         return [
